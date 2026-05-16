@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  # Using a simple python server to serve the web configurator
+  web-configurator:
+    image: python:3.9-slim
+    container_name: ws2812-configurator
+    working_dir: /app
+    volumes:
+      - ./web:/app
+    command: python -m http.server 8080
+    ports:
+      - "8080:8080"
+    restart: always
